@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.local
+backend/.env
+dist
+coverage
+*.log
+.next
+frontend/.next
+tsconfig.tsbuildinfo
+frontend/tsconfig.tsbuildinfo
