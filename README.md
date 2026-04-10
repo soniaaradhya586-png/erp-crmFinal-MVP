@@ -68,16 +68,18 @@ Important:
 
 ## Vercel Deployment
 
-1. Import the repository into Vercel from the repo root
-2. Confirm the project picks up `vercel.json` from the repo root
-3. Add these environment variables in Vercel for Production and Preview
-4. `ADMIN_WORKSPACE_SLUG`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET`
-5. Add `ADMIN_DISPLAY_NAME` if you want a fixed default name in the UI
-6. Deploy and use the stable production URL for real shop usage
+1. Import the repository into Vercel from GitHub
+2. Set the project `Root Directory` to `frontend`
+3. Confirm Vercel uses `frontend/vercel.json`
+4. Add these environment variables in Vercel for Production and Preview
+5. `ADMIN_WORKSPACE_SLUG`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and `SESSION_SECRET`
+6. Add `ADMIN_DISPLAY_NAME` if you want a fixed default name in the UI
+7. Deploy and use the stable production URL for real shop usage
 
 Notes for deployment:
 
-- The build command stays at the repo root and runs `next build frontend`
+- The Next.js build output must come from `frontend/.next`
+- If Vercel points at the repo root, it looks for `.next/routes-manifest.json` in the wrong place and the deployment fails
 - Browser data stays tied to the site origin, so using changing preview URLs creates separate local data stores
 - This MVP still does not sync data across devices because shop data stays in browser local storage
 
